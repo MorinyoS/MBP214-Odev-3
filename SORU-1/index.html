@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Soru 1</title>
+</head>
+<body>
+    <script>
+        let urunCesitSayisi = parseInt(prompt("Kaç farklı ürün gireceksiniz?"));
+        let sepetToplami = 0;
+
+        for (let i = 0; i < urunCesitSayisi; i++) {
+            let urunAdi = prompt((i + 1) + ". ürünün adını giriniz:");
+            let urunFiyati = parseFloat(prompt(urunAdi + " ürününün fiyatını giriniz:"));
+            let urunAdedi = parseInt(prompt(urunAdi + " ürününden kaç adet alınacak?"));
+
+            if (urunFiyati < 0) {
+                urunFiyati = 0;
+            }
+            if (urunAdedi < 1) {
+                urunAdedi = 1;
+            }
+
+            let urunToplamFiyat = urunFiyati * urunAdedi;
+            sepetToplami += urunToplamFiyat;
+
+            document.write("Fiyatı " + urunFiyati + " TL olan " + urunAdi + "'dan " + urunAdedi + " adet alındı.<br>");
+            document.write("Toplam bedel: " + urunToplamFiyat + " TL<br><br>");
+        }
+
+        document.write("<strong>İndirimsiz Sepet Toplamı: " + sepetToplami + " TL</strong><br><br>");
+
+        let indirimliToplam = sepetToplami;
+
+        if (sepetToplami >= 1000) {
+            indirimliToplam = sepetToplami * 0.90;
+            document.write("Uygulanan İndirim: %10<br>");
+        } else if (sepetToplami >= 500 && sepetToplami <= 999) {
+            indirimliToplam = sepetToplami * 0.95;
+            document.write("Uygulanan İndirim: %5<br>");
+        } else {
+            document.write("Uygulanan İndirim: Yok<br>");
+        }
+
+        document.write("<strong>İndirimli Sepet Toplamı: " + indirimliToplam + " TL</strong><br>");
+    </script>
+</body>
+</html>
